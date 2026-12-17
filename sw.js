@@ -1,4 +1,4 @@
-const CACHE='siguran-rad-pwa-051-1';
+const CACHE='siguran-rad-pwa-052-1';
 const SHELL=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(url=>new Request(url,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('siguran-rad-pwa-')&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
